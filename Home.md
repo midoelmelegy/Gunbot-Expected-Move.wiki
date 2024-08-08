@@ -1,0 +1,172 @@
+Welcome to the Gunbot-Expected-Move wiki!
+
+Home
+Ahpigsy edited this page 4 hours ago · [69 revisions](https://github.com/ahpigsy/Expected-Move/wiki/Home/_history)
+Expected Move and Expected Move Plus
+Welcome to the Expected Move strategy tutorial!
+
+Introduction
+![Expected Move and Expected Move Plus](https://private-user-images.githubusercontent.com/24975090/349101342-e6aa4bcd-e569-440f-8311-938cd11d745f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjMwOTY5MjMsIm5iZiI6MTcyMzA5NjYyMywicGF0aCI6Ii8yNDk3NTA5MC8zNDkxMDEzNDItZTZhYTRiY2QtZTU2OS00NDBmLTgzMTEtOTM4Y2QxMWQ3NDVmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA4MDglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwODA4VDA1NTcwM1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg0MmQyZTdmOWMwZTc5YjJlYzY5ZWQxNjU0MjQ1ODZmMzg1OWIxZWRlYWMzNzRjNjA0NTE5Y2E2OGI0OTk5MmImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.G_4FqX_RK5HdMOmIXltlbXLb3N65mlqePFBfhXET1yo)
+
+Experience smarter trading with our advanced algorithmic strategy powered by Power Law! Our code seamlessly integrates with Gunbot trading system, bringing you the following cutting-edge features:
+
+Time-based Execution: Ensures trades are executed only when optimal conditions are met, reducing unnecessary transactions.
+
+Custom Indicators: Utilizes a powerful Power Law custom indicator that calculates the average range between candle highs and lows over multiple periods, helping to predict market movements accurately.
+
+Volatility Measurement: Computes a volatility score based on recent candles, giving you insights into market fluctuations. Trades can be automated based on this volatility score to ensure breakout moves are not missed.
+
+Automated Order Management: Automatically cancels all limit sell orders when certain conditions are met, preventing unwanted trades.
+
+Strategic Buying & Selling: Implements sophisticated strategies combining stochastic indicators and expected price movements to determine the best times to buy or sell, maximizing your profit potential.
+
+Dynamic Profit Targeting: Adjusts sell targets based on volatility and profit goals, ensuring you capitalize on favorable market conditions.
+
+Comprehensive Reporting: Provides detailed insights and metrics, including total profit, buy/sell ratios, average buy prices, and trading days, all displayed in an easy-to-read sidebar.
+
+Real-time Notifications: Keeps you informed with real-time notifications about current market conditions and trading actions, ensuring you're always in the loop.
+
+Transform your trading approach with our intelligent algorithm, designed to optimize your strategy and enhance your trading efficiency. Whether you're aiming for short-term gains or long-term success, our code adapts to your needs, providing reliable and actionable insights every step of the way.
+
+Getting Started
+image
+
+After adding a new pair from the Trading Settings Page, edit the pair. You now need to select from the Strategy pulldown either 'expected_move' or 'expected_move_plus'
+
+image
+
+From the Basic Strategy Settings add a Trading Limit, Period and if necessary an Ignore Trades Before value
+
+image
+Next choose your Trading Modes. Default values are shown, but you must at least choose one of the following. Expected Move Mode, Stoch Mode, Stoch and Expected Combined or Volatility Breakout.
+Select a profit target percentage and a Volatility Breakout Value.
+
+Update the pair settings and save changes and you're ready to go!
+
+Understanding the Side Panel
+image
+Some are self explanatory others are explained here.
+
+% Profit Vol (ROI)
+The ROI formula calculates the percentage return on the invested capital. It shows how much profit or loss you have made relative to the amount of money invested. ROI measures the efficiency or profitability of an investment. A higher ROI indicates a more profitable investment, while a negative ROI indicates a loss.
+You can use this measure as a comparison to other Gunbot strategies. This calculation has been used in Gunbot competitions to determine the winning strategy.
+
+Buy/Sell Ratio
+Is a measure of the proportion of sell orders to buy orders.
+Different trading strategies can result in varying buy/sell ratios. For example, using the Expected Range mode often results in a higher buy/sell ratio. This is because the algorithm aims to buy low and sell high in a single step, ideally achieving a 1:1 ratio (displayed as 1.00). A higher ratio in this context suggests successful execution of this strategy, reflecting the algorithm's effectiveness in capitalizing on price fluctuations.
+The Stoch trading mode on the other hand will typically have a lower ratio because it will only buy below a certain Stoch value. It's may have several buys and make a single sell above the predetermined Stoch Sell level.
+
+Stoch Buy Level
+In the 'Stoch' or 'Expected & Stoch' trading modes, the Stoch Buy Level is the threshold value below which the strategy will initiate a market buy order.
+
+Stoch Sell Level
+In the 'Stoch' or 'Expected & Stoch' trading modes, the Stoch Sell Level is the threshold value above which the strategy will initiate a market sell order. Is used in conjunction with Stoch Profit Target below.
+
+Stoch Profit Target
+The Stoch Profit Target works alongside the Stoch Sell Level to trigger a market sell order. Both conditions must be met for the sell order to be executed. The selling price is determined by adding percentage value to the Average Buy Price. A custom indicator is shown on chart at the selling price, (see below).
+image
+
+Volatility Indicator
+The calculation measures the price volatility of the pair over a predetermined period. This score indicates how much the price fluctuates relative to the highest closing price in the specified period, providing a normalized measure of volatility.
+Typically a score of between 0 - 5 is Normal Volatility.
+5-10 is Moderate.
+10-20 is High.
+20+ is Extreme.
+Use this indicator in conjunction with the user submitted 'Volatility Value' to generate breakout buys, either from a higher high breakout or a breakout from the low price position.
+
+Expected Move % Range
+This power-law transformation expected range is used to understand typical price movement and volatility of the pair over a significant number of periods.
+image
+**It's the most critical aspect of the entire strategy. On every candle change the strategy dynamically calculates the buy low and sell high price for a particular candle period to new values. **
+
+How to trade
+Pair/Period/Trading Limit
+Expected Move strategy allows for several ways to increase your wealth. Users need to consider what they are trying to achieve. Slow and steady capital growth, moderate returns over time, or fast lower returns over smaller time periods.
+This is achieved by choosing the correct Pair/Period/Trading Limit for your circumstance.
+Simulator mode is your friend in this instance. Use the simulator to choose a pair and time frame and look at your Expected Move % Range. See the examples below.
+
+image
+SOL/USDT 2.07%
+image
+AVAX/USDT 3.3%
+image
+JASMY/USDT 1.76%
+image
+BTC/USDT 2.3%
+image
+NOT/USDT 0.35%
+
+The Expected Move % Range value gives you an indication as to the profit return you'll receive per trade when using the default trading mode Expected Move. A higher Period will give you greater % returns but takes longer to achieve. Lower periods will give you lower returns but makes the trading more active with more frequent buys and sells. Carefully consider your Trading Limit/Period as this will impact your capital usage.
+
+Safety Feature 1 Trade Per Candle
+Expected Move has a safety feature that only allows 1 trade per candle period. So consider the above trading scenarios and the consequences on your trading capital over a single days trading.
+SOL/USDT Trading period 60 minutes divided into 1440 minutes per day = 24 X $40 Trading Limit = Maximum possible expenditure of $960 per day.
+AVAX/USDT (1440 min/120 min) x $30TL = $360 per day. JASMY/USDT (1440 min/15 min) x 12TL = $1152 per day.
+BTC/USDT (1440 min/240 min ) x 150TL = $900 per day.
+PEPE/USDT (1440 min/1 min) x 1TL = $1440 per day.
+
+Consider these are the maximums that could happen per day. This is unlikely as it would require the pair to be hitting the lower bound buy price on every time frame without any retracement to the upside.
+
+So having said all this, generally a good starting point is to select a period that will generate a return of at least 1%. Ultimately your aim is to choose your Trading Limit/Period that your financial situation can tolerate. Further capital preservation is carried out by using the differing trading modes to be explained below.
+
+Trading Modes
+Several trading modes are available. All can be used in conjunction with each other to obtain a variety of trading strategies.
+
+Expected Move
+This is the default trading mode as described above. Buy low and sell high targets are calculated from our Power Law algorithm based on the candle time period that's been selected. As soon as a Market Buy is made a corresponding Limit Sell order is placed at the High Sell Target Level.
+
+Stoch
+Uses an internally calculated Stoch Buy indicator that has been previously input by the user. When the value is hit a market buy order is made at the Trading Limit value. Stoch Sell Level inputs along with a percentage gain set by the user is used to set the selling price. A green indicator is shown on the chart to indicate the selling level (see the Expected Move % Range image above). The selling price is calculated as the Average Buy Price plus the Stoch Profit Target % value. When this mode is used in isolation no buy or sell targets are show on screen only the custom sell indicator.
+
+Expected & Stoch
+Combines both Expected and Stoch modes together. In order for a Market Buy to occur both the Lower Expected Buy Target and the Stoch Buy Level must be true. As with Expected Move mode, when a Market Buy order is placed a Limit Sell order is immediately placed at the Sell Target Level. This trading mode is useful in limiting excessive buys at higher prices and conserving capital.
+
+Volatility Breakout
+If the Volatility Indicator is above the user inputted Volatility Value a Market Buy occurs at the Expected Move Sell Target price. As soon as a Market buy is made the green custom price target indicator is updated with the selling price. The selling price is calculated as the Average Buy Price plus the Stoch Profit Target % value. Use this trading mode to force buys on fast moving breakouts either from a low or high position. This is a very powerful trading mode, but can also lead to bagging coins very quickly.
+
+Stoch Limit Order
+This is not so much a trading mode but rather an addition to the Stoch trading mode. Use this option to place Limit Sell orders instead of Market Sell orders at the Stoch Profit Target price.
+
+What's the difference between Expected Move and Expected Move Plus Strategies?
+The major difference is that Expected Move Strategy makes greater use of Limit Sell orders. It will most always try and place a Limit Sell order at the Expected High Sell Target. It's not uncommon to see many Limit Sell orders on screen waiting to be filled. This is normal trading behaviour.
+image
+Whereas Expected Move Plus uses a slightly different selling algorithm. It will initially try and place a Limit Sell order trying to maximise profit through a LIFO (last in first out) scenario. However if it sees better profit opportunities by holding and placing a Market Sell at a higher price it will. image
+If you want instant gratification and a more volatile trading experience use Expected Move. It can also help reduce holding bags of coins compared to Plus. However testing has shown that Expected Move Plus can possibly be more profitable and can certainly provide more hero trades.
+
+What to do when the market goes against you?
+In a falling market the last thing you want to do is to try and catch a falling knife. You really need to conserve your capital, so stop buying or at least reduce your buying until conditions improve.
+There are a few things you can do.
+image
+Turning Buy Enabled off will stop buying altogether. Increasing the Trading Period will only allow one buy per candle period. Lowering the Trading Limit will lower your spend per buy.
+
+Increase your trading period.
+Because Expected Move will only buy once per candle, increasing your Trading Period will slow down any buying. You can even slow buying to once a week if need be. Changing the Trading Period is not guaranteed that there will be a buy every candle period. It will depend if the candle falls to the expected low price before it will buy.
+Lower your Trading Limit
+Lowering your trading limit, or stop buying altogether until the market settles down.
+Change Trading Mode to 'Expected & Stoch'
+Doing this will force any buys to occur only when the Lower Expected Buy Target and the Stoch Buy Level are met. The more you lower the Stoch level the harder it will become for a buy to take place. This option is great for catching those deep wicky dips.
+Trade only in Stoch Mode Setting Stoch to a very low value and trading in a higher time period can dramatically lower the frequency of buys and can catch some great dips at the same time.
+
+image This pair was trading on a 5 minute candle when Bitcoin had a crash. As the crash continued we moved the trading period upwards to 15, 30 and eventually 1 hour. This had the effect of widening the % range between buys and the corresponding sells too had a widening range. Because there were less buys (max 1 per candle) we kept our funds intact and when the bottom was in we turned the timeframe back to 5 minutes to take advantage of the volatility on the way back up.
+
+Best Practises and Notes
+1/ When changing settings it's always good practise to Stop Trading first, then make any changes and save them, then Start Trading again.
+2/ WARNING: Expected Move does not have any stop loss feature and it will use all funds in your account if allowed.
+3/ Don't change strategies between Expected Move and Expected Move Plus until you've exhausted your entire bag of quote. Unpredictable PnL results (ie displayed trade losses) can occur if you change strategies mid stream.
+4/ Add the Stoch Indicator and choose the choose the %K setting to view where your Stoch Buy and Sell levels are at.
+image image image
+
+Screenies
+image
+Expected Move strategy showing a line of Limit orders already sold and many more in the queue to be sold at at profit.
+
+image Bitcoin doing some nice DCAing (Dollar Cost Averaging). A wonderful example of Bitcon buying all the way day down to it's local low then selling it's entire bag to be fully in profit. Some things to note. High ROI. Longer trading period of 4 hours. Using Expected & Stoch trading mode.
+
+image From the previous screen above. Some exceptional individual BTC trading profits.
+
+image
+image
+
+Two examples of Volitality Breakout Buying and the corresponding selling. User sets a volatility breakout value. If the value is exceeded Expected Move will buy on the expected high price then place a Limit Sell trade at the Stoch Profit Target level.
+
+We hope you enjoyed the wiki! This will be updated on an ongoing basis.
